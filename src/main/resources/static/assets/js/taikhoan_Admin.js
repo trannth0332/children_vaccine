@@ -1,6 +1,5 @@
 function loadTaiKhoanTable() {
-  const apiBaseUrl = `http://${window.location.hostname}:8080`;
-    fetch(`${apiBaseUrl}/api/users`)
+    fetch("http://localhost:8080/api/users")
       .then(res => res.json())
       .then(dataAccount => {
         console.log("Dữ liệu lịch tiêm:", dataAccount);
@@ -34,7 +33,7 @@ function loadTaiKhoanTable() {
   }
   function xoaLichTiem(id) {
     if (confirm("Bạn có chắc muốn xóa lịch tiêm này không?")) {
-      fetch(`${apiBaseUrl}/api/users/${id}`, {
+      fetch(`http://localhost:8080/api/users/${id}`, {
         method: "DELETE"
       })
       .then(res => {
