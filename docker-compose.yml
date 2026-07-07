@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  children-vaccine-backend:
+    build: .
+    container_name: children-vaccine-api
+    restart: always
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://<RDS_ENDPOINT>:3306/vaccinemanagement?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      - SPRING_DATASOURCE_USERNAME=<RDS_USERNAME>
+      - SPRING_DATASOURCE_PASSWORD=<RDS_PASSWORD>
+    networks:
+      - children-vaccine-net
+
+  nginx-proxy:
+    image: nginx:alpine
+    container_name: children-vaccine-nginx
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - children-vaccine-backend
+    volumes: 
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - children-vaccine-net
+
+networks:
+  children-vaccine-net:
+    driver: bridge
